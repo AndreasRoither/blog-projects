@@ -1,0 +1,4 @@
+@import 'tailwindcss';
+@plugin "daisyui";
+
+/* workaround for vscode tailwindcss extension not recognizing scss*/
