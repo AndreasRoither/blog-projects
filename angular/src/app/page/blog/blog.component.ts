@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatchaComponent } from '../../shared/blog/ngrx-store/matcha-store.component';
 import { DialogStoreComponent } from '../../shared/blog/ngrx-store/dialog-store.component';
 import { PaginationStoreComponent } from '../../shared/blog/ngrx-store/pagination-store.component';
+import { PokemonStoreComponent } from '../../shared/blog/ngrx-store/pokemon-store.component';
 import { ComponentShowcaseEntryComponent, ComponentShowcase } from '../../shared/components/component-showcase-entry.component';
 import { SideScrollerComponent } from '../../shared/components/side-scroller.component';
 
@@ -21,6 +22,7 @@ interface ComponentSection {
     MatchaComponent,
     DialogStoreComponent,
     PaginationStoreComponent,
+    PokemonStoreComponent,
     ComponentShowcaseEntryComponent,
     SideScrollerComponent
   ],
@@ -63,8 +65,8 @@ interface ComponentSection {
             </div>
 
             <!-- Horizontal Scrollable Components -->
-            <div class="overflow-x-auto pb-4">
-              <div class="flex gap-6 min-w-max">
+            <div class="overflow-x-auto overflow-y-visible py-2 -mx-4 md:-mx-4 px-2 md:px-4">
+              <div class="flex gap-4 min-w-max">
                 @for (showcase of section.showcases; track showcase.id) {
                   <div class="w-96 flex-shrink-0" [id]="generateSectionId(showcase.title)">
                     <app-component-showcase-entry [showcase]="showcase">
@@ -77,6 +79,9 @@ interface ComponentSection {
                         }
                         @case ('pagination') {
                           <app-pagination-store></app-pagination-store>
+                        }
+                        @case ('pokemon-store') {
+                          <app-pokemon-store></app-pokemon-store>
                         }
                         @default {
                           <div class="text-center py-12">
@@ -159,6 +164,15 @@ export class BlogComponent {
           author: 'anro',
           tags: ['NgRx', 'Signals', 'Pagination', 'Data', 'Store'],
           componentName: 'pagination',
+        },
+        {
+          id: 4,
+          title: 'Pokémon Store',
+          description: 'Store demo for http feature with Pokemon.',
+          date: '29.08.2025',
+          author: 'anro',
+          tags: ['NgRx', 'Signals', 'HTTP', 'Sprites'],
+          componentName: 'pokemon-store',
         },
       ]
     }
